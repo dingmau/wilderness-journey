@@ -387,8 +387,7 @@
       color: var(--gold);
       filter: drop-shadow(0 0 8px rgba(255, 210, 100, 0.8));
     }
-    .actor.rock { width: 58px; height: 46px; color: inherit; filter: none; }
-    .actor.manna { width: 52px; height: 52px; }
+    .actor.rock { width: 76px; height: 60px; color: inherit; filter: drop-shadow(0 4px 5px rgba(0,0,0,.4)); }
     .controls {
       position: absolute;
       left: 14px; right: 14px; bottom: 14px;
@@ -748,6 +747,17 @@
 
     const ROAD_SECONDS = 18;
     const SEA_START = 0.66;
+    const ROCK_WINDOW = 0.13;
+    // 石头固定布置在路面上：at 是车队行进到此的进度，x 是所在车道（百分比）
+    const FIXED_ROCKS = [
+      { at: 0.08, x: 34 },
+      { at: 0.15, x: 64 },
+      { at: 0.22, x: 22 },
+      { at: 0.29, x: 52 },
+      { at: 0.36, x: 76 },
+      { at: 0.43, x: 38 },
+      { at: 0.50, x: 60 }
+    ];
     const VERSES = {
       roadIntro: {
         ref: "出埃及记 13:21–22",
@@ -887,10 +897,6 @@
 
     function travelerSVG() {
       return '<svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="78" cy="100" rx="40" ry="6" fill="rgba(0,0,0,.25)"/><ellipse cx="86" cy="74" rx="32" ry="16" fill="#a8773f"/><ellipse cx="118" cy="62" rx="15" ry="11" fill="#b8894b"/><polygon points="108,54 112,34 122,54" fill="#b8894b"/><polygon points="120,54 128,36 132,56" fill="#8a5c30"/><circle cx="124" cy="60" r="1.7" fill="#2b1b12"/><rect x="66" y="84" width="5" height="14" rx="2" fill="#6b4426"/><rect x="80" y="84" width="5" height="14" rx="2" fill="#6b4426"/><rect x="96" y="84" width="5" height="14" rx="2" fill="#6b4426"/><rect x="108" y="82" width="5" height="14" rx="2" fill="#6b4426"/><circle cx="78" cy="40" r="9" fill="#f2c3a4"/><path d="M64 52 Q78 44 92 52 L87 78 L68 78 Z" fill="#8c4a2e"/><path d="M70 34 Q78 26 88 34 Q82 32 78 38 Q74 32 70 34" fill="#3a2a22"/><circle cx="42" cy="46" r="9" fill="#e8b894"/><path d="M28 58 Q42 50 56 58 L54 96 L30 96 Z" fill="#9c7040"/><path d="M34 40 Q42 32 50 40 Q46 36 42 42 Q38 36 34 40" fill="#3a2a22"/><line x1="22" y1="52" x2="22" y2="100" stroke="#e6d3ae" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="70" r="3.2" fill="#ffd56a"/></svg>';
-    }
-
-    function mannaSVG() {
-      return '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#fff0b8" opacity=".22"/><circle cx="22" cy="34" r="7" fill="#fff6d8"/><circle cx="38" cy="32" r="8" fill="#ffeaa8"/><circle cx="30" cy="22" r="6" fill="#fff6d8"/><circle cx="44" cy="41" r="5" fill="#ffeaa8"/><circle cx="15" cy="42" r="4" fill="#ffeaa8"/></svg>';
     }
 
     function chariotSVG() {
@@ -1076,7 +1082,7 @@
     function roadIntroHTML() {
       return '<div class="reading"><p class="eyebrow">第一章 · 出埃及</p><h2>逃离埃及</h2>' +
         "<p>以色列人从埃及出来，法老却带着战车和骑兵在后面追赶。前头是旷野，后头是追军；耶和华吩咐摩西向红海伸杖。</p>" +
-        '<p class="how">按住画面下方的左右圆钮，或用键盘的 ← → 驾驶车队。躲开石头，捡起吗哪；撞到石头，后面的埃及追军就更近。快到红海时，海水会从中间分开，车队要从中间过去。</p>' +
+        '<p class="how">按住画面下方的左右圆钮，或用键盘的 ← → 驾驶车队，在车道之间左右闪避。路上有固定的大石头挡道，撞到石头，后面的埃及追军就更近。快到红海时，海水会从中间分开，车队要从中间过去。</p>' +
         button("驾车出发", "goJourney") + "</div>";
     }
 
@@ -1229,8 +1235,12 @@
     function setupJourney() {
       const token = loopToken;
       journey = {
-        progress: 0, playerX: 50, items: [], seq: 1, spawnIn: 1.1,
-        invuln: 0, over: false, lastX: 50, danger: 0.16,
+        progress: 0, playerX: 50,
+        // 石头一开始就固定在路面上，只是随车队前进而相对移动
+        items: FIXED_ROCKS.map((r, i) => ({
+          id: "rock" + i, x: r.x, at: r.at, y: -30, kind: "rock", hit: false
+        })),
+        invuln: 0, over: false, danger: 0.16,
         sea: false, closing: false
       };
       bindHold("btnLeft", "left");
@@ -1287,44 +1297,32 @@
         pursuers.style.opacity = String(0.35 + journey.danger * 0.65);
       }
 
-      journey.spawnIn -= dt;
-      if (journey.spawnIn <= 0 && journey.progress < SEA_START - 0.02) {
-        spawnActor();
-        journey.spawnIn = 0.62 + Math.random() * 0.28;
-      }
-
       const now = performance.now();
-      for (let i = journey.items.length - 1; i >= 0; i -= 1) {
+      for (let i = 0; i < journey.items.length; i += 1) {
         const item = journey.items[i];
-        item.y += dt * 34;
-        const near = Math.abs(item.x - journey.playerX) < 11 && Math.abs(item.y - 62) < 9;
-        if (near) {
-          if (item.kind === "manna") {
-            addScore(1);
-            chime(720 + Math.random() * 180);
-            floatText(item.x, item.y, "+1");
-          } else if (now > journey.invuln) {
-            journey.invuln = now + 800;
-            journey.danger = Math.min(1, journey.danger + 0.24);
-            const push = journey.playerX < item.x ? -12 : 12;
-            journey.playerX = clamp(journey.playerX + push, 10, 90);
-            if (player) {
-              player.style.left = journey.playerX + "%";
-              player.classList.add("hurt");
-            }
-            const world = document.getElementById("world");
-            if (world) world.classList.add("shake");
-            toast("埃及追军逼近了！");
-            later(() => {
-              if (token !== loopToken) return;
-              document.getElementById("player")?.classList.remove("hurt");
-              document.getElementById("world")?.classList.remove("shake");
-            }, 280);
+        // 石头固定在路面上，车队前进时它从画面上方相对滚到下方
+        item.y = -12 + ((journey.progress - item.at) / ROCK_WINDOW) * 124;
+        const near = !item.hit && Math.abs(item.x - journey.playerX) < 11 && Math.abs(item.y - 62) < 9;
+        if (near && now > journey.invuln) {
+          item.hit = true;
+          journey.invuln = now + 900;
+          journey.danger = Math.min(1, journey.danger + 0.24);
+          const push = journey.playerX < item.x ? -12 : 12;
+          journey.playerX = clamp(journey.playerX + push, 10, 90);
+          if (player) {
+            player.style.left = journey.playerX + "%";
+            player.classList.add("hurt");
           }
-          journey.items.splice(i, 1);
-          continue;
+          const world = document.getElementById("world");
+          if (world) world.classList.add("shake");
+          toast("撞到石头！埃及追军逼近了！");
+          chime(180);
+          later(() => {
+            if (token !== loopToken) return;
+            document.getElementById("player")?.classList.remove("hurt");
+            document.getElementById("world")?.classList.remove("shake");
+          }, 280);
         }
-        if (item.y > 110) journey.items.splice(i, 1);
       }
       syncActors();
 
@@ -1370,19 +1368,6 @@
       return false;
     }
 
-    function spawnActor() {
-      let x = 14 + Math.random() * 72;
-      if (Math.abs(x - journey.lastX) < 16) x = ((x + 34) % 72) + 14;
-      journey.lastX = x;
-      journey.items.push({
-        id: "it" + journey.seq,
-        x: x,
-        y: -8,
-        kind: Math.random() < 0.7 ? "manna" : "rock"
-      });
-      journey.seq += 1;
-    }
-
     function syncActors() {
       const layer = document.getElementById("actors");
       if (!layer) return;
@@ -1393,12 +1378,13 @@
         if (!el) {
           el = document.createElement("div");
           el.id = item.id;
-          el.className = "actor " + item.kind;
-          el.innerHTML = item.kind === "manna" ? mannaSVG() : rockSVG();
+          el.className = "actor rock";
+          el.innerHTML = rockSVG();
           layer.appendChild(el);
         }
         el.style.left = item.x + "%";
         el.style.top = item.y + "%";
+        el.style.display = (item.y > -16 && item.y < 118) ? "" : "none";
       });
       Array.from(layer.children).forEach((el) => {
         if (!seen.has(el.id)) el.remove();
