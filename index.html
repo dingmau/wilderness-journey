@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071426">
-  <meta name="description" content="伯利恒之星：顺着路加福音第二章与马太福音第二章，走完耶稣降生的圣诞夜。">
-  <title>伯利恒之星</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 62,36 96,36 68,56 78,90 50,70 22,90 32,56 4,36 38,36' fill='%23ffd76a'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#b5763c">
+  <meta name="description" content="旷野之路：顺着出埃及记，跟从云柱火柱，走过以色列人在旷野漂流的日子。">
+  <title>旷野之路 · 出埃及记</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='26' fill='%23ffd76a'/%3E%3Cpolygon points='50,4 50,18 84,16 62,30 96,50 62,70 84,84 50,82 50,96 50,82 16,84 38,70 4,50 38,30 16,16 50,18' fill='%23ffd76a'/%3E%3C/svg%3E">
   <style>
     :root {
-      --ink: #24170f;
-      --gold: #ffe08a;
-      --gold-deep: #a87422;
+      --ink: #2b1b10;
+      --gold: #ffd98a;
+      --gold-deep: #9a5a20;
     }
 
     * { box-sizing: border-box; }
@@ -23,9 +23,9 @@
       color: #fff8ee;
       font-family: "Noto Sans CJK SC", "Noto Sans CJK TC", "PingFang SC", sans-serif;
       background:
-        radial-gradient(900px 420px at 50% -10%, rgba(255, 214, 120, 0.16), transparent 60%),
-        linear-gradient(180deg, #071426 0%, #10243f 46%, #1a3348 100%);
-      color-scheme: dark;
+        radial-gradient(900px 420px at 50% -10%, rgba(255, 210, 130, 0.28), transparent 60%),
+        linear-gradient(180deg, #2e1c10 0%, #664026 46%, #a9723e 100%);
+      color-scheme: light;
     }
     body.reduce *, body.reduce *::before, body.reduce *::after {
       animation: none !important;
@@ -39,7 +39,7 @@
       font-weight: 400;
       margin: 0;
     }
-    ::selection { background: #e7b84a; color: var(--ink); }
+    ::selection { background: #e0a04a; color: var(--ink); }
     :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
     .sky, #snow { position: fixed; inset: 0; pointer-events: none; }
@@ -254,35 +254,35 @@
     .scene-road { overflow: hidden; }
     .scene-road {
       background:
-        radial-gradient(circle at 50% 12%, rgba(255, 216, 120, 0.35), transparent 18%),
-        linear-gradient(180deg, #0d2142 0%, #1a4572 38%, #3e6a45 39%, #2c261c 100%);
+        radial-gradient(circle at 50% 10%, rgba(255, 210, 130, 0.4), transparent 20%),
+        linear-gradient(180deg, #5a3618 0%, #a56a32 42%, #c9944f 43%, #7c4b22 100%);
     }
     .scene-inn {
-      background: linear-gradient(180deg, #102848 0%, #1d4468 46%, #2a241c 46%, #1a1612 100%);
+      background: linear-gradient(180deg, #3c2a18 0%, #6e4a2a 46%, #2f2116 46%, #1e150e 100%);
     }
     .scene-manger {
       background:
-        radial-gradient(circle at 50% 70%, rgba(255, 186, 90, 0.35), transparent 36%),
-        linear-gradient(180deg, #241910, #4a3422 70%, #2a1c12);
+        radial-gradient(circle at 50% 72%, rgba(255, 205, 120, 0.32), transparent 36%),
+        linear-gradient(180deg, #35200f, #6b4524 70%, #3a2412);
     }
     .scene-field {
-      background: linear-gradient(180deg, #0c2040 0%, #16324a 42%, #1d4634 43%, #163628 100%);
+      background: linear-gradient(180deg, #4a3118 0%, #8a5c2e 42%, #6e5a2e 43%, #4b3b1e 100%);
     }
     .scene-glory {
-      background: radial-gradient(circle at 50% 0%, #fff1c4 0%, #f0c56a 24%, #1a3d6e 68%);
+      background: radial-gradient(circle at 50% 0%, #fff0c0 0%, #e0b45c 24%, #5a3620 68%);
     }
     .scene-magi {
       background:
-        radial-gradient(circle at 70% 18%, rgba(255, 214, 120, 0.35), transparent 16%),
-        linear-gradient(180deg, #0c1c38 0%, #24324a 58%, #3a3428 59%, #241c14 100%);
+        radial-gradient(circle at 70% 16%, rgba(255, 210, 130, 0.4), transparent 18%),
+        linear-gradient(180deg, #38240f 0%, #665030 58%, #4a3a22 59%, #2e2114 100%);
     }
     .scene-end {
-      background: linear-gradient(180deg, #102848, #1a3348 40%, #14261c);
+      background: linear-gradient(180deg, #6b4a24, #a87a3c 40%, #3f5a2e);
     }
     .scene-story {
       background:
-        radial-gradient(circle at 50% 20%, rgba(255, 214, 120, 0.2), transparent 30%),
-        linear-gradient(180deg, #102848, #1a3348);
+        radial-gradient(circle at 50% 18%, rgba(255, 210, 130, 0.28), transparent 32%),
+        linear-gradient(180deg, #4a2e16, #8a5c30);
     }
 
     .world { position: absolute; inset: 0; }
@@ -706,58 +706,58 @@
     const ROAD_SECONDS = 15;
     const VERSES = {
       roadIntro: {
-        ref: "路加福音 2:1",
-        text: "「当那些日子，凯撒奥古斯都有旨意下来，叫天下人民都报名上册。」"
+        ref: "出埃及记 13:21–22",
+        text: "「日间，耶和华在云柱中领他们的路；夜间，在火柱中光照他们，使他们日夜都可以行走。日间云柱，夜间火柱，总不离开百姓的面前。」"
       },
       journey: {
-        ref: "路加福音 2:4–5",
-        text: "「约瑟也从加利利的拿撒勒城上犹太去，到了大卫的城，名叫伯利恒，因他本是大卫一族一家的人，要和他所聘之妻马利亚一同报名上册。那时马利亚的身孕已经重了。」"
+        ref: "出埃及记 16:4",
+        text: "「耶和华对摩西说：我要将粮食从天降给你们。百姓要出去，每日收集，好使他们遵行我的律法。」"
       },
       inn: {
-        ref: "路加福音 2:7",
-        text: "「因为客店里没有地方。」"
+        ref: "民数记 9:17",
+        text: "「云柱升上来，离开帐篷的时候，以色列人便起行；云柱停住在哪里，以色列人就在那里安营。」"
       },
       manger: {
-        ref: "路加福音 2:7",
-        text: "「就生了头胎的儿子，用布包起来，放在马槽里，因为客店里没有地方。」"
+        ref: "出埃及记 16:16",
+        text: "「耶和华所吩咐的是这样：你们要按着各人的饭量，为帐篷里的人按人数收取，俄梅珥乃伊法十分之一。」"
       },
       sheepIntro: {
-        ref: "路加福音 2:8",
-        text: "「在伯利恒之野地里有牧羊的人，夜间按着更次看守羊群。」"
+        ref: "出埃及记 16:12",
+        text: "「我知道以色列人的怨言……到傍晚，你们要吃肉，早晨必有食物得饱，你们就知道我是耶和华你们的神。」"
       },
       sheep: {
-        ref: "路加福音 2:8",
-        text: "「在伯利恒之野地里有牧羊的人，夜间按着更次看守羊群。」"
+        ref: "出埃及记 16:13",
+        text: "「到了晚上，有鹌鹑飞来，遮满了营；早晨在营四围的地上有露水。」"
       },
       found: {
-        ref: "路加福音 2:15",
-        text: "众天使离开他们，升天去了。牧羊的人彼此说：「我们往伯利恒去，看看所成的事，就是主所指示我们的。」"
+        ref: "出埃及记 17:6",
+        text: "「我必在何烈的磐石那里站在你面前，你要击打磐石，从磐石里必有水流出来，使百姓可以喝。」"
       },
       magi: {
-        ref: "马太福音 2:11",
-        text: "「进了房子，看见小孩子和他母亲马利亚，就俯伏拜那小孩子，揭开宝盒，拿黄金、乳香、没药为礼物献给他。」"
+        ref: "出埃及记 25:2–3",
+        text: "「你吩咐以色列人，叫他们为工程捐集礼物：就是金、银、铜、蓝色的、紫色的、朱红色的线，细麻，山羊毛。」"
       }
     };
 
     const PIPS = [
-      { scenes: ["roadIntro", "journey"], label: "上路" },
-      { scenes: ["inn"], label: "客店" },
-      { scenes: ["manger"], label: "马槽" },
-      { scenes: ["sheepIntro", "sheep", "angel", "found"], label: "牧羊人" },
-      { scenes: ["magi"], label: "博士" }
+      { scenes: ["roadIntro", "journey"], label: "出埃及" },
+      { scenes: ["inn"], label: "安营" },
+      { scenes: ["manger"], label: "吗哪" },
+      { scenes: ["sheepIntro", "sheep", "angel", "found"], label: "鹌鹑与磐石" },
+      { scenes: ["magi"], label: "应许地" }
     ];
 
     const MANGER_ITEMS = [
-      { name: "包婴孩的布", short: "布" },
-      { name: "干净干草", short: "干草" },
-      { name: "小油灯", short: "油灯" },
-      { name: "约瑟的斗篷", short: "斗篷" }
+      { name: "清晨的吗哪", short: "吗哪" },
+      { name: "晒干的鹌鹑肉", short: "鹌鹑" },
+      { name: "苦菜与无酵饼", short: "苦菜" },
+      { name: "备用清水", short: "清水" }
     ];
 
     const GIFTS = [
-      { id: "gold", name: "黄金", hint: "给君王的礼物" },
-      { id: "frank", name: "乳香", hint: "献给神的香" },
-      { id: "myrrh", name: "没药", hint: "珍贵的膏油" }
+      { id: "gold", name: "金", hint: "为会幕献上" },
+      { id: "silver", name: "银", hint: "按人数奉献" },
+      { id: "bronze", name: "铜", hint: "作祭坛的底座" }
     ];
 
     const SCENE_CLASS = {
@@ -816,12 +816,12 @@
     }
 
     function readBest() {
-      try { return Number(localStorage.getItem("bethlehem-star-best") || 0); }
+      try { return Number(localStorage.getItem("wilderness-journey-best") || 0); }
       catch (e) { return 0; }
     }
 
     function writeBest(n) {
-      try { localStorage.setItem("bethlehem-star-best", String(n)); }
+      try { localStorage.setItem("wilderness-journey-best", String(n)); }
       catch (e) { /* 本地文件打开时，个别浏览器会拒绝存储 */ }
     }
 
@@ -834,23 +834,23 @@
     }
 
     function babySVG() {
-      return '<svg viewBox="0 0 160 90" role="img" aria-label="包在布里的婴孩"><ellipse cx="86" cy="78" rx="48" ry="7" fill="rgba(80,40,10,.18)"/><path d="M58 70 Q92 42 138 62 Q124 84 86 82 Q60 80 58 70" fill="#f7f1e4"/><path d="M74 64 Q104 50 132 66" stroke="#e4d2b0" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="52" cy="48" r="18" fill="#f2c3a4"/><path d="M38 38 Q52 26 70 38 Q60 34 52 42 Q44 34 38 38" fill="#5c4032"/><path d="M44 48 q4 3 7 0" stroke="#a86b58" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M56 48 q4 3 7 0" stroke="#a86b58" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+      return '<svg viewBox="0 0 160 90" role="img" aria-label="盛着吗哪的俄梅珥罐"><ellipse cx="80" cy="82" rx="42" ry="6" fill="rgba(70,40,10,.2)"/><path d="M48 34 Q80 24 112 34 L104 76 Q80 84 56 76 Z" fill="#c98a46"/><ellipse cx="80" cy="34" rx="32" ry="8" fill="#e6b673"/><path d="M52 34 Q80 46 108 34" stroke="#a9682c" stroke-width="3" fill="none"/><circle cx="70" cy="28" r="3" fill="#fff1c8"/><circle cx="84" cy="24" r="2.6" fill="#fff1c8"/><circle cx="94" cy="30" r="3" fill="#fff1c8"/><circle cx="78" cy="31" r="2" fill="#fff1c8"/></svg>';
     }
 
     function sheepSVG() {
-      return '<svg viewBox="0 0 86 64" aria-hidden="true"><ellipse cx="40" cy="40" rx="24" ry="16" fill="#f4f0e6"/><circle cx="18" cy="40" r="10" fill="#f7f3ea"/><circle cx="62" cy="36" r="11" fill="#f7f3ea"/><circle cx="66" cy="34" r="1.6" fill="#2a2118"/><ellipse cx="74" cy="40" rx="3.2" ry="2.2" fill="#e7b9a4"/><rect x="24" y="50" width="4" height="12" rx="2" fill="#4a3b32"/><rect x="34" y="50" width="4" height="12" rx="2" fill="#4a3b32"/><rect x="48" y="50" width="4" height="12" rx="2" fill="#4a3b32"/><rect x="58" y="50" width="4" height="12" rx="2" fill="#4a3b32"/></svg>';
+      return '<svg viewBox="0 0 86 64" aria-hidden="true"><ellipse cx="44" cy="54" rx="22" ry="5" fill="rgba(0,0,0,.18)"/><ellipse cx="44" cy="34" rx="22" ry="15" fill="#a9743f"/><ellipse cx="28" cy="30" rx="12" ry="10" fill="#c89055"/><circle cx="22" cy="26" r="1.6" fill="#2a1b12"/><path d="M12 30 L2 26 L12 24 Z" fill="#e0b06a"/><path d="M60 36 L76 30 L62 44 Z" fill="#8a5c30"/><rect x="36" y="46" width="3" height="10" rx="1.5" fill="#6b4426"/><rect x="48" y="46" width="3" height="10" rx="1.5" fill="#6b4426"/></svg>';
     }
 
     function travelerSVG() {
-      return '<svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="78" cy="100" rx="40" ry="6" fill="rgba(0,0,0,.25)"/><ellipse cx="86" cy="74" rx="32" ry="16" fill="#8b6244"/><ellipse cx="118" cy="62" rx="15" ry="11" fill="#9a704c"/><polygon points="108,54 112,34 122,54" fill="#9a704c"/><polygon points="120,54 128,36 132,56" fill="#7a5538"/><circle cx="124" cy="60" r="1.7" fill="#2b1b12"/><rect x="66" y="84" width="5" height="14" rx="2" fill="#5c4030"/><rect x="80" y="84" width="5" height="14" rx="2" fill="#5c4030"/><rect x="96" y="84" width="5" height="14" rx="2" fill="#5c4030"/><rect x="108" y="82" width="5" height="14" rx="2" fill="#5c4030"/><circle cx="78" cy="40" r="9" fill="#f2c3a4"/><path d="M64 52 Q78 44 92 52 L87 78 L68 78 Z" fill="#2c4f86"/><path d="M70 34 Q78 26 88 34 Q82 32 78 38 Q74 32 70 34" fill="#3a2a22"/><circle cx="42" cy="46" r="9" fill="#e8b894"/><path d="M28 58 Q42 50 56 58 L54 96 L30 96 Z" fill="#6b442c"/><path d="M34 40 Q42 32 50 40 Q46 36 42 42 Q38 36 34 40" fill="#3a2a22"/><line x1="22" y1="52" x2="22" y2="100" stroke="#e6d3ae" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="70" r="3.2" fill="#ffd56a"/></svg>';
+      return '<svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="78" cy="100" rx="40" ry="6" fill="rgba(0,0,0,.25)"/><ellipse cx="86" cy="74" rx="32" ry="16" fill="#a8773f"/><ellipse cx="118" cy="62" rx="15" ry="11" fill="#b8894b"/><polygon points="108,54 112,34 122,54" fill="#b8894b"/><polygon points="120,54 128,36 132,56" fill="#8a5c30"/><circle cx="124" cy="60" r="1.7" fill="#2b1b12"/><rect x="66" y="84" width="5" height="14" rx="2" fill="#6b4426"/><rect x="80" y="84" width="5" height="14" rx="2" fill="#6b4426"/><rect x="96" y="84" width="5" height="14" rx="2" fill="#6b4426"/><rect x="108" y="82" width="5" height="14" rx="2" fill="#6b4426"/><circle cx="78" cy="40" r="9" fill="#f2c3a4"/><path d="M64 52 Q78 44 92 52 L87 78 L68 78 Z" fill="#8c4a2e"/><path d="M70 34 Q78 26 88 34 Q82 32 78 38 Q74 32 70 34" fill="#3a2a22"/><circle cx="42" cy="46" r="9" fill="#e8b894"/><path d="M28 58 Q42 50 56 58 L54 96 L30 96 Z" fill="#9c7040"/><path d="M34 40 Q42 32 50 40 Q46 36 42 42 Q38 36 34 40" fill="#3a2a22"/><line x1="22" y1="52" x2="22" y2="100" stroke="#e6d3ae" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="70" r="3.2" fill="#ffd56a"/></svg>';
     }
 
     function stableSVG() {
-      return '<svg viewBox="0 0 760 420" role="img" aria-label="伯利恒的马槽，马利亚、约瑟和牧羊人在婴孩旁边"><rect width="760" height="420" fill="#102848"/><circle cx="90" cy="48" r="1.4" fill="#fff"/><circle cx="150" cy="80" r="1.2" fill="#fff"/><circle cx="640" cy="46" r="1.5" fill="#fff"/><circle cx="700" cy="90" r="1.2" fill="#fff"/><polygon points="380,18 392,52 428,52 398,72 410,108 380,86 350,108 362,72 332,52 368,52" fill="#ffe08a"/><ellipse cx="380" cy="390" rx="340" ry="28" fill="#1c4636"/><polygon points="250,300 400,150 550,300" fill="#5c321c"/><rect x="290" y="230" width="220" height="130" fill="#8d5a34"/><rect x="300" y="214" width="16" height="150" fill="#6b4128"/><rect x="484" y="214" width="16" height="150" fill="#6b4128"/><rect x="352" y="292" width="96" height="36" rx="6" fill="#e0b15a"/><ellipse cx="400" cy="300" rx="28" ry="12" fill="#f7f1e4"/><circle cx="382" cy="298" r="7" fill="#f2c3a4"/><circle cx="330" cy="250" r="12" fill="#f2c3a4"/><path d="M308 268 Q330 252 354 270 L348 330 L312 330 Z" fill="#2c4f86"/><circle cx="470" cy="236" r="12" fill="#e8b894"/><path d="M446 254 Q470 238 496 256 L490 336 L450 336 Z" fill="#6b442c"/><line x1="498" y1="250" x2="498" y2="340" stroke="#e6d3ae" stroke-width="4"/><ellipse cx="250" cy="318" rx="28" ry="16" fill="#8b6244"/><circle cx="214" cy="300" r="12" fill="#9a704c"/><ellipse cx="150" cy="330" rx="22" ry="12" fill="#f4f0e6"/><circle cx="176" cy="320" r="8" fill="#f7f3ea"/><circle cx="118" cy="250" r="11" fill="#e8b894"/><path d="M96 268 Q118 252 142 270 L136 340 L100 340 Z" fill="#3f6b4a"/><line x1="90" y1="270" x2="78" y2="338" stroke="#d7c4a3" stroke-width="4"/><circle cx="70" cy="268" r="11" fill="#f0c2a4"/><path d="M48 286 Q70 270 94 288 L88 348 L52 348 Z" fill="#2f5d4a"/></svg>';
+      return '<svg viewBox="0 0 760 420" role="img" aria-label="旷野的营：会幕在中央，云柱在上方，以色列人安营在四周"><rect width="760" height="420" fill="#6b4524"/><circle cx="640" cy="64" r="30" fill="#ffdc86"/><circle cx="90" cy="48" r="1.4" fill="#ffe8b0"/><circle cx="150" cy="80" r="1.2" fill="#ffe8b0"/><ellipse cx="380" cy="38" rx="46" ry="20" fill="#f6e6c8"/><ellipse cx="350" cy="46" rx="30" ry="16" fill="#f6e6c8"/><ellipse cx="412" cy="44" rx="28" ry="14" fill="#f6e6c8"/><path d="M372 58 L388 58 L380 92 Z" fill="#ffcf72" opacity=".8"/><ellipse cx="380" cy="392" rx="360" ry="26" fill="#966a38"/><polygon points="300,300 380,180 460,300" fill="#e6d3ae"/><rect x="316" y="248" width="128" height="76" fill="#c49a62"/><rect x="322" y="238" width="12" height="86" fill="#8a5c30"/><rect x="426" y="238" width="12" height="86" fill="#8a5c30"/><rect x="364" y="278" width="32" height="46" fill="#8a5c30"/><polygon points="120,340 170,270 220,340" fill="#d8bf95"/><polygon points="540,344 590,274 640,344" fill="#d8bf95"/><circle cx="250" cy="330" r="10" fill="#e8b894"/><path d="M232 348 Q250 334 268 350 L264 390 L236 390 Z" fill="#8c4a2e"/><circle cx="510" cy="332" r="10" fill="#f2c3a4"/><path d="M492 350 Q510 336 528 352 L524 392 L496 392 Z" fill="#6b442c"/><line x1="214" y1="340" x2="214" y2="392" stroke="#e6d3ae" stroke-width="3"/><line x1="474" y1="342" x2="474" y2="394" stroke="#e6d3ae" stroke-width="3"/></svg>';
     }
 
     function magiSVG() {
-      return '<svg viewBox="0 0 520 420" role="img" aria-label="东方的博士跟着星，走向小孩子所在的房子"><rect width="520" height="420" fill="#14243c"/><circle cx="40" cy="36" r="1.3" fill="#fff"/><circle cx="480" cy="50" r="1.2" fill="#fff"/><polygon points="400,28 410,56 440,56 416,72 426,102 400,84 374,102 384,72 360,56 390,56" fill="#ffe08a"/><ellipse cx="260" cy="390" rx="230" ry="24" fill="#3a3428"/><rect x="300" y="250" width="120" height="100" fill="#c4a574"/><polygon points="290,250 360,190 430,250" fill="#6b442c"/><rect x="346" y="300" width="28" height="50" fill="#4a3020"/><rect x="314" y="274" width="18" height="22" fill="#f6d98a"/><rect x="388" y="274" width="18" height="22" fill="#f6d98a"/><circle cx="150" cy="300" r="12" fill="#f0c2a4"/><path d="M124 318 Q150 300 178 320 L170 390 L130 390 Z" fill="#8c2f39"/><rect x="146" y="360" width="16" height="12" fill="#ffd56a"/><circle cx="70" cy="312" r="12" fill="#e8b894"/><path d="M44 330 Q70 312 98 332 L90 396 L50 396 Z" fill="#1f6b4a"/><rect x="62" y="366" width="16" height="12" fill="#f4efe4"/><circle cx="230" cy="308" r="12" fill="#f2c3a4"/><path d="M204 326 Q230 308 258 328 L250 394 L210 394 Z" fill="#3d2f6b"/><rect x="222" y="364" width="16" height="12" fill="#e7d3a1"/></svg>';
+      return '<svg viewBox="0 0 520 420" role="img" aria-label="以色列人带着金银铜来到会幕前奉献"><rect width="520" height="420" fill="#5a3a20"/><circle cx="430" cy="56" r="26" fill="#ffdc86"/><circle cx="40" cy="36" r="1.3" fill="#ffe8b0"/><circle cx="480" cy="120" r="1.2" fill="#ffe8b0"/><ellipse cx="260" cy="390" rx="230" ry="24" fill="#966a38"/><polygon points="300,250 360,168 420,250" fill="#e6d3ae"/><rect x="316" y="222" width="88" height="76" fill="#c49a62"/><rect x="352" y="266" width="20" height="32" fill="#8a5c30"/><circle cx="150" cy="300" r="12" fill="#f0c2a4"/><path d="M124 318 Q150 300 178 320 L170 390 L130 390 Z" fill="#8c4a2e"/><rect x="146" y="360" width="16" height="12" fill="#ffd56a"/><circle cx="70" cy="312" r="12" fill="#e8b894"/><path d="M44 330 Q70 312 98 332 L90 396 L50 396 Z" fill="#1f6b4a"/><rect x="62" y="366" width="16" height="12" fill="#f4efe4"/><circle cx="230" cy="308" r="12" fill="#f2c3a4"/><path d="M204 326 Q230 308 258 328 L250 394 L210 394 Z" fill="#3d2f6b"/><rect x="222" y="364" width="16" height="12" fill="#e7d3a1"/></svg>';
     }
 
     function toast(msg) {
@@ -926,7 +926,7 @@
       if (!btn) return;
       btn.textContent = audio.enabled ? "暂停" : "音乐";
       btn.setAttribute("aria-pressed", audio.enabled ? "true" : "false");
-      btn.setAttribute("aria-label", audio.enabled ? "暂停音乐" : "播放平安夜");
+      btn.setAttribute("aria-label", audio.enabled ? "暂停音乐" : "播放旷野之歌");
     }
 
     function toggleMusic() {
@@ -944,7 +944,7 @@
       el.textContent = String(state.score);
       const pill = el.closest(".score");
       if (!pill) return;
-      pill.setAttribute("aria-label", "星光 " + state.score);
+      pill.setAttribute("aria-label", "恩典 " + state.score);
       pill.classList.remove("pop");
       void pill.offsetWidth;
       pill.classList.add("pop");
@@ -985,31 +985,29 @@
 
     function titleHTML() {
       const best = readBest();
-      const bestLine = best ? '<p class="fine">最亮的一次：' + best + " 点星光</p>" : "";
+      const bestLine = best ? '<p class="fine">走得最远的一次：' + best + " 点恩典</p>" : "";
       return '<div class="title-wrap"><div class="title-card">' +
         '<button type="button" class="music" id="musicBtn">音乐</button>' +
         '<div class="star-wrap"><div class="rays" aria-hidden="true"></div>' + starSVG() + "</div>" +
-        '<p class="eyebrow">圣诞夜 · 耶稣降生</p>' +
-        "<h1>伯利恒之星</h1>" +
-        "<p class=\"lede\">沿着路加福音第二章，走完这一个夜晚。</p>" +
-        '<blockquote class="scripture"><p>「因今天在大卫的城里，为你们生了救主，就是主基督。」</p><footer>路加福音 2:11</footer></blockquote>' +
+        '<p class="eyebrow">出埃及记 · 旷野漂流</p>' +
+        "<h1>旷野之路</h1>" +
+        "<p class=\"lede\">跟从云柱火柱，走过以色列人在旷野的四十年。</p>" +
+        '<blockquote class="scripture"><p>「日间，耶和华在云柱中领他们的路；夜间，在火柱中光照他们。」</p><footer>出埃及记 13:21</footer></blockquote>' +
         button("开始旅程", "startBtn") +
-        '<p class="fine">用左右方向键，或画面上的圆按钮移动。音乐按钮会轻轻哼唱《平安夜》。<br>经文引自圣经和合本。</p>' +
+        '<p class="fine">用左右方向键，或画面上的圆按钮移动。音乐按钮会轻轻哼唱旷野的歌。<br>经文引自圣经和合本。</p>' +
         bestLine +
         "</div>" +
         '<svg class="pine-row" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">' +
-        '<polygon points="0,160 70,50 140,160" fill="#0e3328"/>' +
-        '<polygon points="90,160 170,18 250,160" fill="#14503c"/>' +
-        '<polygon points="960,160 1040,24 1120,160" fill="#14503c"/>' +
-        '<polygon points="1060,160 1140,46 1220,160" fill="#0e3328"/>' +
+        '<path d="M0 160 Q140 76 300 128 Q460 178 620 98 Q800 18 980 116 Q1100 176 1200 132 L1200 160 Z" fill="#6e4524"/>' +
+        '<path d="M0 160 Q180 112 340 148 Q520 188 700 126 Q880 66 1040 140 Q1140 186 1200 156 L1200 160 Z" fill="#8a5c30"/>' +
         "</svg></div>";
     }
 
     function roadIntroHTML() {
-      return '<div class="reading"><p class="eyebrow">第一章</p><h2>走上伯利恒</h2>' +
-        "<p>那天，凯撒奥古斯都吩咐天下的人都要报名上册，就是回乡登记户口。约瑟带着许配给他的马利亚，从拿撒勒出发，去大卫的城伯利恒。马利亚快要生孩子了。</p>" +
-        '<p class="how">按住画面下方的左右圆钮，或用键盘的 ← →。接住落下的星光，躲开石头。天上的星会把你们领到伯利恒。</p>' +
-        button("跟着星星出发", "goJourney") + "</div>";
+      return '<div class="reading"><p class="eyebrow">第一章 · 出埃及</p><h2>离开埃及</h2>' +
+        "<p>以色列人在埃及为奴多年。耶和华听见他们的呼求，差摩西带领他们出来。日间有云柱，夜间有火柱，在前面引导他们；他们就起行，往应许之地去。</p>" +
+        '<p class="how">按住画面下方的左右圆钮，或用键盘的 ← →。接住落下的吗哪，躲开路上的石头。云柱火柱会领着百姓往前走。</p>' +
+        button("跟着云柱出发", "goJourney") + "</div>";
     }
 
     function journeyHTML() {
@@ -1017,21 +1015,21 @@
         '<div id="town" class="town" aria-hidden="true"><div class="town-star">' + starSVG() +
         '</div><div class="town-houses"><i></i><i></i><i></i></div></div>' +
         '<div id="actors"></div><div id="player" class="player">' + travelerSVG() + "</div></div>" +
-        '<div class="hud"><div class="hud-label">前往伯利恒</div>' +
-        '<div class="bar" id="roadBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="前往伯利恒的进度"><div id="barFill"></div></div></div>' +
+        '<div class="hud"><div class="hud-label">穿越旷野</div>' +
+        '<div class="bar" id="roadBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="穿越旷野的进度"><div id="barFill"></div></div></div>' +
         '<div id="toast" class="toast" aria-live="polite"></div>' +
         '<div class="controls"><button type="button" id="btnLeft" aria-label="向左">←</button>' +
         '<button type="button" id="btnRight" aria-label="向右">→</button></div>';
     }
 
     function innHTML() {
-      return '<div class="scene-head"><h2>客店没有空房</h2><p>产期到了。去敲敲门，跟着屋顶上的星星。</p></div>' +
+      return '<div class="scene-head"><h2>云柱停在哪里</h2><p>云柱升起来，百姓就起行；云柱停住，就在那里安营。找找看该在哪里扎营。</p></div>' +
         '<div class="street">' +
-        houseButton("a", "大客店", false) +
-        houseButton("b", "小客栈", false) +
-        houseButton("stable", "马厩", true) +
+        houseButton("a", "旷野路边", false) +
+        houseButton("b", "干涸河床", false) +
+        houseButton("stable", "云柱之下", true) +
         "</div>" +
-        '<div class="story-row"><p><span class="tag">故事</span><span id="dialogue">店门口挤满了来登记的人。</span></p><div id="nextSlot"></div></div>' +
+        '<div class="story-row"><p><span class="tag">故事</span><span id="dialogue">百姓抬头观望，等云柱停下来。</span></p><div id="nextSlot"></div></div>' +
         '<div id="toast" class="toast" aria-live="polite"></div>';
     }
 
@@ -1046,77 +1044,77 @@
       const items = MANGER_ITEMS.map((item) =>
         '<button type="button" class="item-btn" data-item="' + item.short + '"><b>' + item.name + "</b></button>"
       ).join("");
-      return '<div class="manger-layout"><div class="scene-head"><h2>预备马槽</h2><p>点一点这些东西，放进马槽里。</p></div>' +
+      return '<div class="manger-layout"><div class="scene-head"><h2>收集吗哪</h2><p>清晨，营四周的地上有吗哪。点一点，收进俄梅珥罐里。</p></div>' +
         '<div class="crib-wrap"><div id="cribItems" class="chip-row"></div><div class="halo" id="halo" hidden></div><div class="crib" id="crib"><div class="baby" id="baby" hidden>' +
         babySVG() + "</div></div></div>" +
         '<div class="item-row" id="itemRow">' + items + "</div>" +
-        '<div class="finish-note" id="finishNote" hidden><p>马利亚把头胎的儿子包在布里，放进马槽。约瑟守在旁边。</p>' +
-        button("去野地看看", "toSheep") + "</div></div>";
+        '<div class="finish-note" id="finishNote" hidden><p>百姓按着各人的饭量收集，多的没有剩余，少的也没有缺乏。</p>' +
+        button("等傍晚的鹌鹑", "toSheep") + "</div></div>";
     }
 
     function sheepIntroHTML() {
-      return '<div class="reading"><p class="eyebrow">第三章</p><h2>野地里的牧羊人</h2>' +
-        "<p>伯利恒的野地里，有人按着更次看守羊群。夜里风凉，羊走散了几只。</p>" +
-        '<p class="how">点一一点羊，把它们唤回右边的羊圈。羊都进圈以后，天上会有消息。</p>' +
-        button("开始看守", "goSheep") + "</div>";
+      return '<div class="reading"><p class="eyebrow">第二章 · 旷野</p><h2>傍晚的鹌鹑</h2>' +
+        "<p>以色列人在旷野发怨言，说没有肉吃。耶和华应许傍晚赐下鹌鹑，早晨赐下吗哪。</p>" +
+        '<p class="how">点一一点飞动的鹌鹑，把它们收进右边的营里。鹌鹑都收齐以后，还要学习神的律法。</p>' +
+        button("开始收集", "goSheep") + "</div>";
     }
 
     function sheepHTML() {
-      return '<div class="sheep-count">羊群 <span id="sheepCount">0 / 5</span></div>' +
-        '<div class="pen"><span>羊圈</span></div><div id="flock" class="flock"></div>' +
+      return '<div class="sheep-count">鹌鹑 <span id="sheepCount">0 / 5</span></div>' +
+        '<div class="pen"><span>营中</span></div><div id="flock" class="flock"></div>' +
         '<div id="toast" class="toast" aria-live="polite"></div>';
     }
 
     function angelHTML() {
-      return '<div class="reading scripture"><p class="eyebrow">路加福音 2:9–14</p><h2>不要惧怕</h2>' +
-        "<p>有主的使者站在他们旁边，主的荣光四面照着他们；牧羊的人就甚惧怕。那天使对他们说：</p>" +
-        "<p>「不要惧怕！我报给你们大喜的信息，是关乎万民的；<strong>因今天在大卫的城里，为你们生了救主，就是主基督。</strong>你们要看见一个婴孩，包着布，卧在马槽里，那就是记号了。」</p>" +
-        "<p>忽然，有一大队天兵同那天使赞美神说：</p>" +
-        '<p class="bless">「在至高之处荣耀归与神！在地上平安归与他所喜悦的人！」</p>' +
-        button("我听见了，跟他们去", "heard") + "</div>";
+      return '<div class="reading scripture"><p class="eyebrow">出埃及记 19:16–20</p><h2>西奈山上的声音</h2>' +
+        "<p>到了第三天早晨，山上有雷轰、闪电和密云，角声甚大，营中的百姓尽都发颤。摩西将百姓领出营，站在山下。</p>" +
+        "<p><strong>神吩咐这一切的话，说：「我是耶和华你的神，曾将你从埃及地为奴之家领出来。」</strong></p>" +
+        "<p>百姓看见雷轰、闪电、密云和山上的烟，就都战兢，远远地站着。</p>" +
+        '<p class="bless">「我是耶和华你的神，除了我以外，你不可有别的神。」</p>' +
+        button("我听见了，继续前行", "heard") + "</div>";
     }
 
     function foundHTML() {
       return '<div class="found"><div class="found-art">' + stableSVG() + "</div>" +
-        '<div class="found-copy"><h2>急忙前往</h2>' +
-        "<p>牧羊人要去看看主所指示他们的事。</p>" +
-        '<p id="foundLine" hidden>他们寻见马利亚和约瑟，又有那婴孩卧在马槽里。</p>' +
-        button("继续看后来的事", "toMagi") + "</div></div>";
+        '<div class="found-copy"><h2>磐石出水</h2>' +
+        "<p>百姓在旷野走了三个月，到了何烈，却没有水喝。</p>" +
+        '<p id="foundLine" hidden>摩西照耶和华吩咐击打磐石，水就涌出来，百姓都喝了。</p>' +
+        button("继续往应许之地", "toMagi") + "</div></div>";
     }
 
     function magiHTML() {
       const chests = GIFTS.slice().sort(() => Math.random() - 0.5).map((gift) =>
         '<button type="button" class="chest" data-gift="' + gift.id + '"><b>' + gift.name + "</b><span>" + gift.hint + "</span></button>"
       ).join("");
-      return '<div class="magi-layout"><div class="magi-top"><p class="eyebrow">第四章 · 马太福音</p><h2>东方的博士</h2>' +
-        "<p>「博士」是从远方来寻访新生王的智者。他们说：「那生下来作犹太人之王的在哪里？我们在东方看见他的星，特来拜他。」</p>" +
-        '<p class="ref">马太福音 2:2</p></div>' +
+      return '<div class="magi-layout"><div class="magi-top"><p class="eyebrow">第三章 · 出埃及记</p><h2>为会幕奉献</h2>' +
+        "<p>耶和华吩咐以色列人，为建造会幕捐集礼物。百姓按着经文所记的顺序，把金、银、铜带来。</p>" +
+        '<p class="ref">出埃及记 25:2</p></div>' +
         '<div class="magi-art">' + magiSVG() + "</div>" +
         '<div><p id="giftPrompt" class="scene-head">看着底下的经文，按句子里的顺序献上礼物。</p>' +
         '<div class="gift-row" id="giftRow">' + chests + "</div>" +
-        '<div id="nextSlot" hidden style="text-align:center;padding-bottom:12px">' + button("来到孩子面前", "toEnd") + "</div></div></div>" +
+        '<div id="nextSlot" hidden style="text-align:center;padding-bottom:12px">' + button("走进应许之地", "toEnd") + "</div></div></div>" +
         '<div id="toast" class="toast" aria-live="polite"></div>';
     }
 
     function endingHTML() {
       const best = readBest();
       const line = state.score > best
-        ? "这是最亮的一次。"
+        ? "这是走得最远的一次。"
         : best > state.score
-          ? "最亮的一次是 " + best + " 点星光。"
+          ? "走得最远的一次是 " + best + " 点恩典。"
           : "";
       writeBest(Math.max(best, state.score));
       return '<div class="ending"><div class="ending-art"><div>' + stableSVG() +
-        '<p class="fine" style="text-align:center;margin:6px 0 0">当夜 · 路加福音</p></div><div>' + magiSVG() +
-        '<p class="fine" style="text-align:center;margin:6px 0 0">后来 · 马太福音</p></div></div>' +
-        '<div class="ending-copy scripture"><h2>马槽前</h2>' +
-        '<p class="keyverse">「因今天在大卫的城里，为你们生了救主，就是主基督。」</p><p class="ref">路加福音 2:11</p>' +
-        "<p>牧羊人当夜就找到了马槽里的婴孩。博士跟着星，后来也来拜他。</p>" +
-        "<p>「马利亚却把这一切的事存在心里，反复思想。」</p><p class=\"ref\">路加福音 2:19</p>" +
-        '<div class="score-hero"><b>' + state.score + '</b><div>点星光</div></div>' +
+        '<p class="fine" style="text-align:center;margin:6px 0 0">旷野的营 · 出埃及记</p></div><div>' + magiSVG() +
+        '<p class="fine" style="text-align:center;margin:6px 0 0">会幕的奉献 · 出埃及记</p></div></div>' +
+        '<div class="ending-copy scripture"><h2>旷野那日</h2>' +
+        '<p class="keyverse">「日间云柱，夜间火柱，总不离开百姓的面前。」</p><p class="ref">出埃及记 13:22</p>' +
+        "<p>以色列人靠耶和华的恩典，走过旷野。他们收集吗哪，磐石出水，也领受了律法。</p>" +
+        "<p>「耶和华怎样吩咐摩西，以色列人就怎样起行；云柱停住，他们就安营。」</p><p class=\"ref\">民数记 9:17</p>" +
+        '<div class="score-hero"><b>' + state.score + '</b><div>点恩典</div></div>' +
         (line ? "<p>" + line + "</p>" : "") +
-        '<p class="bless">「在至高之处荣耀归与神！在地上平安归与他所喜悦的人！」</p><p class="ref">路加福音 2:14</p>' +
-        "<p>愿这颗星，也照在你家里。</p>" +
+        '<p class="bless">「我必在何烈的磐石那里站在你面前，从磐石里必有水流出来。」</p><p class="ref">出埃及记 17:6</p>' +
+        "<p>愿云柱火柱，也引导你的路。</p>" +
         button("再走一遍", "replay") +
         '<p class="ref">经文引自圣经和合本</p></div></div>';
     }
@@ -1139,8 +1137,8 @@
 
     function shellHTML() {
       const verse = VERSES[state.scene];
-      return '<div class="game' + (verse ? "" : " no-verse") + '"><header class="topbar"><div class="brand">伯利恒之星</div><nav class="pips" aria-label="进度">' +
-        pipsHTML() + '</nav><div class="score" aria-label="星光 ' + state.score + '">★ <b id="score">' + state.score +
+      return '<div class="game' + (verse ? "" : " no-verse") + '"><header class="topbar"><div class="brand">旷野之路</div><nav class="pips" aria-label="进度">' +
+        pipsHTML() + '</nav><div class="score" aria-label="恩典 ' + state.score + '">✦ <b id="score">' + state.score +
         '</b></div><button type="button" class="music" id="musicBtn">音乐</button></header><main id="stage" class="stage ' +
         (SCENE_CLASS[state.scene] || "") + '">' + stageInner() + "</main>" + verseBarHTML() + "</div>";
     }
@@ -1286,8 +1284,8 @@
       const ov = document.createElement("div");
       ov.id = "arrival";
       ov.className = "overlay";
-      ov.innerHTML = '<div class="overlay-card"><h2>到了伯利恒</h2><p>大卫的城在星光下面。城里住满了来登记的人。</p>' +
-        button("进城找客店", "toInn") + "</div>";
+      ov.innerHTML = '<div class="overlay-card"><h2>走出旷野</h2><p>云柱在前头引路，百姓跟着往前走。该找地方安营了。</p>' +
+        button("寻找安营之处", "toInn") + "</div>";
       stage.appendChild(ov);
       on("toInn", "click", () => setScene("inn"));
     }
@@ -1303,8 +1301,8 @@
             btn.classList.add("knocked");
             if (dialogue) {
               dialogue.textContent = door === "a"
-                ? "大客店的人说：「今晚住满了，一张床也没有了。」"
-                : "小客栈的人说：「实在对不起，连角落也睡了人。」";
+                ? "旷野路边风沙大，不是安营的地方。"
+                : "干涸的河床没有水，百姓走了许多日，还是继续前行。";
             }
             const stable = document.querySelector(".house.stable");
             if (stable) stable.classList.add("hinting");
@@ -1314,10 +1312,10 @@
           btn.classList.add("open");
           addScore(3);
           chimeChord();
-          if (dialogue) dialogue.textContent = "他们走向后面的马厩。干草是干净的，夜风很轻。";
+          if (dialogue) dialogue.textContent = "云柱停在那里，百姓就支搭帐篷，安营休息。";
           const slot = document.getElementById("nextSlot");
           if (slot) {
-            slot.innerHTML = button("去整理马槽", "toManger");
+            slot.innerHTML = button("去收集吗哪", "toManger");
             on("toManger", "click", () => setScene("manger"));
           }
         });
@@ -1383,7 +1381,7 @@
         btn.id = s.id;
         btn.className = "sheep";
         btn.innerHTML = sheepSVG();
-        btn.setAttribute("aria-label", "把羊唤回羊圈");
+        btn.setAttribute("aria-label", "把鹌鹑收进营里");
         btn.addEventListener("click", () => catchSheep(s, token));
         layer.appendChild(btn);
       });
@@ -1420,7 +1418,7 @@
       }
       if (n === sheepRun.sheep.length) {
         chimeChord();
-        toast("羊都进圈了");
+        toast("鹌鹑都收齐了");
         later(() => {
           if (token === loopToken) setScene("angel");
         }, 800);
@@ -1451,7 +1449,7 @@
       const token = loopToken;
       later(() => {
         if (token !== loopToken) return;
-        setVerse("「他们急忙去了，就寻见马利亚和约瑟，又有那婴孩卧在马槽里。」", "路加福音 2:16");
+        setVerse("「摩西举手，用杖击打磐石两下，就有许多水流出来，会众和他们的牲畜都喝了。」", "民数记 20:11");
         const line = document.getElementById("foundLine");
         if (line) line.hidden = false;
       }, 1600);
@@ -1468,7 +1466,7 @@
             btn.classList.remove("shake");
             void btn.offsetWidth;
             btn.classList.add("shake");
-            toast("先看经文里谁排在前面");
+            toast("先看经文里金、银、铜的顺序");
             chime(196, 0.18);
             return;
           }
@@ -1481,13 +1479,13 @@
           if (step >= GIFTS.length) {
             done = true;
             chimeChord();
-            if (prompt) prompt.textContent = "「他们看见那星，就大大地欢喜。」博士俯伏拜那孩子。（马太福音 2:10）";
+            if (prompt) prompt.textContent = "「百姓就照着耶和华所吩咐的，甘心献上礼物。」（出埃及记 25:2）";
             const slot = document.getElementById("nextSlot");
             if (slot) slot.hidden = false;
             on("toEnd", "click", () => setScene("ending"));
             return;
           }
-          if (prompt) prompt.textContent = "第 " + (step + 1) + " 样，还是按底下那句经文的顺序。";
+          if (prompt) prompt.textContent = "第 " + (step + 1) + " 样，仍按经文里的顺序。";
         });
       });
     }
@@ -1622,7 +1620,7 @@
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = "#f6dda8";
       const sec = (time || 0) / 1000;
       flakes.forEach((flake) => {
         const y = reduceMotion ? flake.y * h : ((flake.y + (sec * flake.s) / h) % 1) * h;
