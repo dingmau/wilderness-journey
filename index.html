@@ -330,14 +330,56 @@
     #barFill { height: 100%; width: 0; background: linear-gradient(90deg, #e6ad3a, #fff1c2); }
     .player {
       position: absolute;
-      top: 60%;
+      top: 62%;
       left: 50%;
-      width: 132px;
+      width: 180px;
       transform: translate(-50%, -50%);
       z-index: 2;
       filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
     }
     .player.hurt { filter: brightness(1.6) saturate(0.6); }
+    .pursuers {
+      position: absolute;
+      left: 50%; top: -2%;
+      width: min(420px, 72%);
+      transform: translateX(-50%) scale(0.6);
+      transform-origin: 50% 0;
+      z-index: 1;
+      opacity: 0.45;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4));
+    }
+    .sea {
+      position: absolute;
+      left: 0; right: 0; top: -40%;
+      height: 76%;
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .sea.on { opacity: 1; }
+    .sea-wall {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 50%;
+      background: linear-gradient(180deg, #17688f 0%, #2a9ec2 55%, #0f5678 100%);
+      transition: transform 0.5s ease-in-out;
+    }
+    .sea-wall::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.22) 0 8px,
+        transparent 8px 26px
+      );
+      opacity: 0.55;
+    }
+    .sea-wall.left { left: 0; }
+    .sea-wall.right { right: 0; }
     .actor {
       position: absolute;
       width: 46px; height: 46px;
@@ -346,6 +388,7 @@
       filter: drop-shadow(0 0 8px rgba(255, 210, 100, 0.8));
     }
     .actor.rock { width: 58px; height: 46px; color: inherit; filter: none; }
+    .actor.manna { width: 52px; height: 52px; }
     .controls {
       position: absolute;
       left: 14px; right: 14px; bottom: 14px;
@@ -703,15 +746,16 @@
   <script>
     "use strict";
 
-    const ROAD_SECONDS = 15;
+    const ROAD_SECONDS = 18;
+    const SEA_START = 0.66;
     const VERSES = {
       roadIntro: {
         ref: "出埃及记 13:21–22",
         text: "「日间，耶和华在云柱中领他们的路；夜间，在火柱中光照他们，使他们日夜都可以行走。日间云柱，夜间火柱，总不离开百姓的面前。」"
       },
       journey: {
-        ref: "出埃及记 16:4",
-        text: "「耶和华对摩西说：我要将粮食从天降给你们。百姓要出去，每日收集，好使他们遵行我的律法。」"
+        ref: "出埃及记 14:21–22",
+        text: "「耶和华对摩西说：你向海伸杖，叫水分开，使以色列人下海走干地。以色列人便走干地，走过红海。」"
       },
       inn: {
         ref: "民数记 9:17",
@@ -843,6 +887,32 @@
 
     function travelerSVG() {
       return '<svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="78" cy="100" rx="40" ry="6" fill="rgba(0,0,0,.25)"/><ellipse cx="86" cy="74" rx="32" ry="16" fill="#a8773f"/><ellipse cx="118" cy="62" rx="15" ry="11" fill="#b8894b"/><polygon points="108,54 112,34 122,54" fill="#b8894b"/><polygon points="120,54 128,36 132,56" fill="#8a5c30"/><circle cx="124" cy="60" r="1.7" fill="#2b1b12"/><rect x="66" y="84" width="5" height="14" rx="2" fill="#6b4426"/><rect x="80" y="84" width="5" height="14" rx="2" fill="#6b4426"/><rect x="96" y="84" width="5" height="14" rx="2" fill="#6b4426"/><rect x="108" y="82" width="5" height="14" rx="2" fill="#6b4426"/><circle cx="78" cy="40" r="9" fill="#f2c3a4"/><path d="M64 52 Q78 44 92 52 L87 78 L68 78 Z" fill="#8c4a2e"/><path d="M70 34 Q78 26 88 34 Q82 32 78 38 Q74 32 70 34" fill="#3a2a22"/><circle cx="42" cy="46" r="9" fill="#e8b894"/><path d="M28 58 Q42 50 56 58 L54 96 L30 96 Z" fill="#9c7040"/><path d="M34 40 Q42 32 50 40 Q46 36 42 42 Q38 36 34 40" fill="#3a2a22"/><line x1="22" y1="52" x2="22" y2="100" stroke="#e6d3ae" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="70" r="3.2" fill="#ffd56a"/></svg>';
+    }
+
+    function mannaSVG() {
+      return '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#fff0b8" opacity=".22"/><circle cx="22" cy="34" r="7" fill="#fff6d8"/><circle cx="38" cy="32" r="8" fill="#ffeaa8"/><circle cx="30" cy="22" r="6" fill="#fff6d8"/><circle cx="44" cy="41" r="5" fill="#ffeaa8"/><circle cx="15" cy="42" r="4" fill="#ffeaa8"/></svg>';
+    }
+
+    function chariotSVG() {
+      return '<svg viewBox="0 0 200 120" role="img" aria-label="以色列人的车队"><ellipse cx="100" cy="108" rx="68" ry="8" fill="rgba(0,0,0,.28)"/>' +
+        '<path d="M44 74 L56 40 L70 74 Z" fill="#e9d7b4"/><path d="M132 74 L144 40 L158 74 Z" fill="#e9d7b4"/>' +
+        '<ellipse cx="60" cy="80" rx="18" ry="22" fill="#b98a52"/><ellipse cx="148" cy="80" rx="18" ry="22" fill="#b98a52"/>' +
+        '<rect x="78" y="52" width="44" height="30" rx="4" fill="#8c4a2e"/><rect x="82" y="44" width="36" height="12" rx="3" fill="#c98a46"/>' +
+        '<circle cx="84" cy="88" r="12" fill="#6b4426" stroke="#e6c98a" stroke-width="3"/><circle cx="116" cy="88" r="12" fill="#6b4426" stroke="#e6c98a" stroke-width="3"/>' +
+        '<circle cx="100" cy="38" r="9" fill="#f0c2a4"/><path d="M88 50 Q100 40 112 50 L108 66 L92 66 Z" fill="#9c7040"/>' +
+        '<path d="M100 22 L106 34 L94 34 Z" fill="#ffd76a"/><line x1="100" y1="22" x2="100" y2="10" stroke="#e6d3ae" stroke-width="2"/></svg>';
+    }
+
+    function egyptianSVG() {
+      return '<svg viewBox="0 0 420 120" role="img" aria-label="身后追来的埃及军队">' +
+        '<ellipse cx="210" cy="110" rx="180" ry="8" fill="rgba(0,0,0,.25)"/>' +
+        '<g opacity=".75"><circle cx="80" cy="62" r="10" fill="#d9a86c"/><path d="M62 78 Q80 62 98 78 L94 104 L66 104 Z" fill="#7a2e24"/>' +
+        '<rect x="56" y="84" width="48" height="6" rx="3" fill="#c9923e"/><path d="M80 40 L88 54 L72 54 Z" fill="#e0b45c"/>' +
+        '<circle cx="210" cy="54" r="12" fill="#e0b07a"/><path d="M188 72 Q210 54 232 72 L226 106 L194 106 Z" fill="#8c2f24"/>' +
+        '<rect x="180" y="86" width="60" height="7" rx="3" fill="#d9a13e"/><path d="M210 28 L222 46 L198 46 Z" fill="#f0c95c"/>' +
+        '<circle cx="340" cy="62" r="10" fill="#d9a86c"/><path d="M322 78 Q340 62 358 78 L354 104 L326 104 Z" fill="#7a2e24"/>' +
+        '<rect x="316" y="84" width="48" height="6" rx="3" fill="#c9923e"/><path d="M340 40 L348 54 L332 54 Z" fill="#e0b45c"/></g>' +
+        '<path d="M20 92 Q210 70 400 92" stroke="#c9923e" stroke-width="4" fill="none" opacity=".6"/></svg>';
     }
 
     function stableSVG() {
@@ -1004,19 +1074,19 @@
     }
 
     function roadIntroHTML() {
-      return '<div class="reading"><p class="eyebrow">第一章 · 出埃及</p><h2>离开埃及</h2>' +
-        "<p>以色列人在埃及为奴多年。耶和华听见他们的呼求，差摩西带领他们出来。日间有云柱，夜间有火柱，在前面引导他们；他们就起行，往应许之地去。</p>" +
-        '<p class="how">按住画面下方的左右圆钮，或用键盘的 ← →。接住落下的吗哪，躲开路上的石头。云柱火柱会领着百姓往前走。</p>' +
-        button("跟着云柱出发", "goJourney") + "</div>";
+      return '<div class="reading"><p class="eyebrow">第一章 · 出埃及</p><h2>逃离埃及</h2>' +
+        "<p>以色列人从埃及出来，法老却带着战车和骑兵在后面追赶。前头是旷野，后头是追军；耶和华吩咐摩西向红海伸杖。</p>" +
+        '<p class="how">按住画面下方的左右圆钮，或用键盘的 ← → 驾驶车队。躲开石头，捡起吗哪；撞到石头，后面的埃及追军就更近。快到红海时，海水会从中间分开，车队要从中间过去。</p>' +
+        button("驾车出发", "goJourney") + "</div>";
     }
 
     function journeyHTML() {
       return '<div id="world" class="world"><div class="lane" aria-hidden="true"></div>' +
-        '<div id="town" class="town" aria-hidden="true"><div class="town-star">' + starSVG() +
-        '</div><div class="town-houses"><i></i><i></i><i></i></div></div>' +
-        '<div id="actors"></div><div id="player" class="player">' + travelerSVG() + "</div></div>" +
-        '<div class="hud"><div class="hud-label">穿越旷野</div>' +
-        '<div class="bar" id="roadBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="穿越旷野的进度"><div id="barFill"></div></div></div>' +
+        '<div id="sea" class="sea" aria-hidden="true"><div class="sea-wall left"></div><div class="sea-wall right"></div></div>' +
+        '<div id="pursuers" class="pursuers" aria-hidden="true">' + egyptianSVG() + '</div>' +
+        '<div id="actors"></div><div id="player" class="player">' + chariotSVG() + "</div></div>" +
+        '<div class="hud"><div class="hud-label">逃出埃及</div>' +
+        '<div class="bar" id="roadBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="逃出埃及的进度"><div id="barFill"></div></div></div>' +
         '<div id="toast" class="toast" aria-live="polite"></div>' +
         '<div class="controls"><button type="button" id="btnLeft" aria-label="向左">←</button>' +
         '<button type="button" id="btnRight" aria-label="向右">→</button></div>';
@@ -1109,7 +1179,7 @@
         '<p class="fine" style="text-align:center;margin:6px 0 0">会幕的奉献 · 出埃及记</p></div></div>' +
         '<div class="ending-copy scripture"><h2>旷野那日</h2>' +
         '<p class="keyverse">「日间云柱，夜间火柱，总不离开百姓的面前。」</p><p class="ref">出埃及记 13:22</p>' +
-        "<p>以色列人靠耶和华的恩典，走过旷野。他们收集吗哪，磐石出水，也领受了律法。</p>" +
+        "<p>以色列人靠耶和华的恩典，过红海、走旷野。他们收集吗哪，磐石出水，也领受了律法。</p>" +
         "<p>「耶和华怎样吩咐摩西，以色列人就怎样起行；云柱停住，他们就安营。」</p><p class=\"ref\">民数记 9:17</p>" +
         '<div class="score-hero"><b>' + state.score + '</b><div>点恩典</div></div>' +
         (line ? "<p>" + line + "</p>" : "") +
@@ -1158,7 +1228,11 @@
 
     function setupJourney() {
       const token = loopToken;
-      journey = { progress: 0, playerX: 50, items: [], seq: 1, spawnIn: 1.1, invuln: 0, over: false, lastX: 50 };
+      journey = {
+        progress: 0, playerX: 50, items: [], seq: 1, spawnIn: 1.1,
+        invuln: 0, over: false, lastX: 50, danger: 0.16,
+        sea: false, closing: false
+      };
       bindHold("btnLeft", "left");
       bindHold("btnRight", "right");
       let last = 0;
@@ -1177,11 +1251,26 @@
       requestAnimationFrame(loop);
     }
 
+    function setSea(split, top) {
+      const sea = document.getElementById("sea");
+      if (!sea) return;
+      sea.style.top = top + "%";
+      const left = sea.querySelector(".sea-wall.left");
+      const right = sea.querySelector(".sea-wall.right");
+      if (left) left.style.transform = "translateX(-" + split + "%)";
+      if (right) right.style.transform = "translateX(" + split + "%)";
+    }
+
     function stepJourney(dt, token) {
+      const seaNow = journey.progress >= SEA_START;
       let dir = 0;
       if (input.left && !input.right) dir = -1;
       if (input.right && !input.left) dir = 1;
-      journey.playerX = clamp(journey.playerX + dir * 62 * dt, 10, 90);
+      if (seaNow) {
+        journey.playerX += (50 - journey.playerX) * Math.min(1, 4 * dt);
+      } else {
+        journey.playerX = clamp(journey.playerX + dir * 62 * dt, 10, 90);
+      }
       const player = document.getElementById("player");
       if (player) player.style.left = journey.playerX + "%";
 
@@ -1190,11 +1279,16 @@
       const bar = document.getElementById("roadBar");
       if (fill) fill.style.width = (journey.progress * 100) + "%";
       if (bar) bar.setAttribute("aria-valuenow", String(Math.round(journey.progress * 100)));
-      const town = document.getElementById("town");
-      if (town) town.style.transform = "translateX(-50%) scale(" + (0.68 + journey.progress * 0.5) + ")";
+
+      journey.danger = Math.max(0.06, journey.danger - dt * 0.025);
+      const pursuers = document.getElementById("pursuers");
+      if (pursuers) {
+        pursuers.style.transform = "translateX(-50%) scale(" + (0.55 + journey.danger * 0.8) + ")";
+        pursuers.style.opacity = String(0.35 + journey.danger * 0.65);
+      }
 
       journey.spawnIn -= dt;
-      if (journey.spawnIn <= 0 && journey.progress < 0.9) {
+      if (journey.spawnIn <= 0 && journey.progress < SEA_START - 0.02) {
         spawnActor();
         journey.spawnIn = 0.62 + Math.random() * 0.28;
       }
@@ -1203,14 +1297,15 @@
       for (let i = journey.items.length - 1; i >= 0; i -= 1) {
         const item = journey.items[i];
         item.y += dt * 34;
-        const near = Math.abs(item.x - journey.playerX) < 11 && Math.abs(item.y - 60) < 9;
+        const near = Math.abs(item.x - journey.playerX) < 11 && Math.abs(item.y - 62) < 9;
         if (near) {
-          if (item.kind === "star") {
+          if (item.kind === "manna") {
             addScore(1);
             chime(720 + Math.random() * 180);
             floatText(item.x, item.y, "+1");
           } else if (now > journey.invuln) {
             journey.invuln = now + 800;
+            journey.danger = Math.min(1, journey.danger + 0.24);
             const push = journey.playerX < item.x ? -12 : 12;
             journey.playerX = clamp(journey.playerX + push, 10, 90);
             if (player) {
@@ -1219,7 +1314,7 @@
             }
             const world = document.getElementById("world");
             if (world) world.classList.add("shake");
-            toast("躲开石头");
+            toast("埃及追军逼近了！");
             later(() => {
               if (token !== loopToken) return;
               document.getElementById("player")?.classList.remove("hurt");
@@ -1232,6 +1327,38 @@
         if (item.y > 110) journey.items.splice(i, 1);
       }
       syncActors();
+
+      if (journey.progress >= SEA_START && !journey.sea) {
+        journey.sea = true;
+        const sea = document.getElementById("sea");
+        if (sea) sea.classList.add("on");
+        setVerse("「耶和华对摩西说：你向海伸杖，叫水分开，使以色列人下海走干地。」", "出埃及记 14:21");
+        toast("红海到了，海水要从中间分开！");
+      }
+      if (journey.sea) {
+        const p = journey.progress;
+        let split = 0;
+        let top = -40;
+        if (p < 0.78) {
+          const k = (p - SEA_START) / (0.78 - SEA_START);
+          split = 60 * k;
+          top = -40 + 55 * k;
+        } else if (p < 0.9) {
+          split = 60;
+          top = 15 + 25 * ((p - 0.78) / 0.12);
+        } else {
+          const k = (p - 0.9) / 0.1;
+          split = 60 * (1 - k);
+          top = 40 + 35 * k;
+          if (!journey.closing) {
+            journey.closing = true;
+            toast("海水合拢，埃及追军被淹没！");
+            chimeChord();
+          }
+          if (pursuers) pursuers.style.opacity = String(Math.max(0, 1 - k));
+        }
+        setSea(split, top);
+      }
 
       if (journey.progress >= 1) {
         journey.over = true;
@@ -1251,7 +1378,7 @@
         id: "it" + journey.seq,
         x: x,
         y: -8,
-        kind: Math.random() < 0.74 ? "star" : "rock"
+        kind: Math.random() < 0.7 ? "manna" : "rock"
       });
       journey.seq += 1;
     }
@@ -1267,7 +1394,7 @@
           el = document.createElement("div");
           el.id = item.id;
           el.className = "actor " + item.kind;
-          el.innerHTML = item.kind === "star" ? starSVG() : rockSVG();
+          el.innerHTML = item.kind === "manna" ? mannaSVG() : rockSVG();
           layer.appendChild(el);
         }
         el.style.left = item.x + "%";
@@ -1284,7 +1411,7 @@
       const ov = document.createElement("div");
       ov.id = "arrival";
       ov.className = "overlay";
-      ov.innerHTML = '<div class="overlay-card"><h2>走出旷野</h2><p>云柱在前头引路，百姓跟着往前走。该找地方安营了。</p>' +
+      ov.innerHTML = '<div class="overlay-card"><h2>过了红海</h2><p>车队从分隔的海水中间走过去；海水合拢，埃及追军被淹没。百姓终于脱险了。</p>' +
         button("寻找安营之处", "toInn") + "</div>";
       stage.appendChild(ov);
       on("toInn", "click", () => setScene("inn"));
